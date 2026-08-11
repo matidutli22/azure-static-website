@@ -1,80 +1,78 @@
-# Sitio web estático en Azure Storage
+# Azure Static Website — Matías Dutli Portfolio
 
-Hospedaje de un CV-portfolio personal usando **Azure Storage Account** con la función de *static website hosting*. Primer proyecto de una serie orientada a demostrar competencias en Microsoft Azure de cara a roles de IT Support y Cloud.
+Personal portfolio website hosted on **Azure Storage Account** (`$web` static website hosting). Built to showcase skills in Microsoft Azure, IT Support, and Cloud Computing while transitioning into an IT career.
 
-🔗 **Sitio en vivo:** https://matiasportfolio01.z1.web.core.windows.net/
+🔗 **Live site:** https://matiasportfolio01.z1.web.core.windows.net/
 
 ---
 
-## 🎯 Qué demuestra este proyecto
+## 🎯 What this project demonstrates
 
-- Creación y configuración de una **Storage Account** en Azure
-- Uso de **contenedores blob** (`$web`) para servir contenido web
-- Activación de **static website hosting** (documento índice + página de error)
-- Publicación de un sitio accesible públicamente sin necesidad de un servidor web tradicional
+- Creating and configuring an **Azure Storage Account**
+- Using **blob containers** (`$web`) to serve web content
+- Enabling **static website hosting** (index document + custom error page)
+- Publishing a publicly accessible site with no traditional web server
 
-## 🛠️ Servicios y tecnologías
+## 🛠️ Tech & services
 
-| Componente | Detalle |
+| Component | Details |
 |-----------|---------|
-| **Azure Storage Account** | Standard, LRS, región Switzerland North |
-| **Static Website Hosting** | Contenedor `$web`, index + 404 personalizada |
-| **Frontend** | HTML5 + CSS3 (responsive, sin frameworks) |
+| **Azure Storage Account** | Standard, LRS, Switzerland North region |
+| **Static Website Hosting** | `$web` container, custom index + 404 page |
+| **Frontend** | HTML5 + CSS3, vanilla JavaScript (no frameworks) |
+| **Extras** | Light/dark mode, simulated Azure CLI terminal, deployment diagram |
 
-## 📐 Cómo funciona (arquitectura)
+## 📐 How it works (architecture)
 
 ```
-Usuario  ──►  URL pública (Primary endpoint)
-                     │
-                     ▼
-         Azure Storage Account
-                     │
-                     ▼
-         Contenedor $web  ──►  index.html / 404.html / styles.css
+User (browser)
+      │  HTTPS request
+      ▼
+Azure Storage Account
+      │
+      ▼
+$web container  ──►  index.html / styles.css / 404.html
 ```
 
-Azure Blob Storage está pensado para guardar archivos, pero con *static website hosting*
-activado sirve esos archivos como un sitio web. No hay un servidor corriendo: los archivos
-se entregan directo desde el storage, lo que hace el hosting extremadamente económico.
+Azure Blob Storage is designed to store files, but with *static website hosting* enabled it serves those files as a website. There is no running server — files are delivered directly from storage, which makes hosting extremely cheap.
 
-## 📋 Pasos realizados
+## 📋 Steps taken
 
-1. Crear un **Resource Group** (`rg-portfolio-web`) para agrupar los recursos.
-2. Crear una **Storage Account** (Standard / LRS / Switzerland North).
-3. Activar **Static website** en *Data management*, con `index.html` como documento índice
-   y `404.html` como página de error.
-4. Subir los archivos (`index.html`, `styles.css`, `404.html`) al contenedor `$web`.
-5. Verificar el sitio en el **Primary endpoint**.
+1. Create a **Resource Group** (`rg-portfolio-web`) to group the resources.
+2. Create a **Storage Account** (Standard / LRS / Switzerland North).
+3. Enable **Static website** under *Data management*, with `index.html` as the index document and `404.html` as the error page.
+4. Upload the site files (`index.html`, `styles.css`, `404.html`) to the `$web` container.
+5. Verify the live site at the **Primary endpoint**.
 
-### Alternativa por CLI (Azure CLI)
+### CLI alternative (Azure CLI)
 
-Los mismos pasos se pueden automatizar por línea de comandos:
+The same steps can be automated from the command line:
 
 ```bash
-# Activar el hosting de sitio estático
+# Enable static website hosting
 az storage blob service-properties update \
   --account-name matiasportfolio01 \
   --static-website \
   --index-document index.html \
   --404-document 404.html
 
-# Subir los archivos al contenedor $web
+# Upload files to the $web container
 az storage blob upload-batch \
   --account-name matiasportfolio01 \
   --source . \
   --destination '$web'
 ```
 
-## 💡 Conceptos aprendidos (AZ-900)
+## 💡 Concepts learned (AZ-900)
 
-- **Resource Groups** como unidad lógica de agrupación y ciclo de vida.
-- **Tipos de redundancia** de Storage: LRS, ZRS, GRS, GZRS.
-- Diferencia entre almacenar archivos (blobs) y **servir contenido web** desde storage.
-- Modelo de costos: se paga por almacenamiento y transferencia, sin costo de servidor.
+- **Resource Groups** as a logical grouping and lifecycle unit
+- **Storage redundancy** options: LRS, ZRS, GRS, GZRS
+- The difference between **storing** files (blobs) and **serving** web content from storage
+- Cost model: you pay for storage and transfer, with no server cost
 
-## 🧹 Limpieza de recursos
+## 🧹 Cleaning up resources
 
-Para evitar costos, los recursos se eliminan borrando el Resource Group completo:
+To avoid charges, all resources are removed by deleting the Resource Group:
 
 ```bash
 az group delete --name rg-portfolio-web --yes
@@ -82,4 +80,4 @@ az group delete --name rg-portfolio-web --yes
 
 ---
 
-*Proyecto personal · Preparación certificación AZ-900 · 2026*
+*Personal project · AZ-900 certification prep · 2026*
